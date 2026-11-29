@@ -1,5 +1,70 @@
 [
   {
+    "id": "toyota-innova-2021",
+    "slug": "toyota-innova-2021",
+    "name": "Toyota Innova 2021 Car Mod",
+    "game": "BUSSID",
+    "category": "BUSSID Cars",
+    "shortDescription": "High-quality Toyota Innova Crysta 2021 luxury MPV car mod for Bus Simulator Indonesia with realistic interior, smooth driving physics, and zero lag.",
+    "description": "Drive the iconic premium MPV in Bus Simulator Indonesia with the Toyota Innova Crysta 2021 Car Mod. Featuring an ultra-realistic pearl white exterior, authentic front fascia with projector headlamps, fully detailed dashboard and beige captain seat interior, smooth highway speed stability, realistic diesel engine audio, animated doors and tailgate, and optimized high FPS performance with no lag.",
+    "thumbnailUrl": "/images/mods/toyota-innova-2021.jpg",
+    "screenshots": [
+      "/images/mods/toyota-innova-2021.jpg"
+    ],
+    "version": "Crysta v1.0",
+    "supportedGameVersion": "BUSSID v4.0.4 - v4.3.4+",
+    "fileSize": "81.25 MB",
+    "uploadDate": "2026-11-29",
+    "downloadUrl": "https://sub4unlock.com/S/e7g24",
+    "author": "VayZenXPlayz",
+    "downloadsCount": 1420,
+    "likesCount": 295,
+    "rating": 5,
+    "isFeatured": true,
+    "isTrending": true,
+    "badge": "NEW",
+    "features": [
+      "Ultra-detailed 3D model of Toyota Innova Crysta 2021",
+      "Realistic interior with working instrument cluster and steering wheel",
+      "Smooth high-speed highway handling and stable suspension physics",
+      "Interactive moving animations (all doors, wipers, and hood)",
+      "Realistic Toyota D-4D diesel engine sound effects",
+      "Optimized lightweight geometry for 60 FPS smooth gameplay without lag"
+    ],
+    "requirements": [
+      "Bus Simulator Indonesia (BUSSID) version 4.0.4 or higher installed",
+      "90MB free device storage space for the .bussidmod file",
+      "Android 7.0+ or compatible device"
+    ],
+    "installationGuide": [
+      {
+        "step": 1,
+        "title": "Download Mod File",
+        "instruction": "Click the Download button below to complete quick verification and unlock your direct download."
+      },
+      {
+        "step": 2,
+        "title": "Move to BUSSID Mods Folder",
+        "instruction": "Open ZArchiver or your File Manager, and move the downloaded .bussidmod file into Internal Storage > BUSSID > Mods directory."
+      },
+      {
+        "step": 3,
+        "title": "Activate in Garage",
+        "instruction": "Open Bus Simulator Indonesia, go to Garage, scroll to the Toyota Innova 2021 Car and tap 'Use' (Pakai)!"
+      }
+    ],
+    "tags": [
+      "toyota",
+      "innova",
+      "innova crysta",
+      "car mod",
+      "bussid car",
+      "toyota car",
+      "luxury car",
+      "mpv mod"
+    ]
+  },
+  {
     "id": "scania-metrolink-multiaxle",
     "slug": "scania-metrolink-multiaxle",
     "name": "SCANIA Multi-axle Metrolink Bus Mod",
