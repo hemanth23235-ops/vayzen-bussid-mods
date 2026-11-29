@@ -1,5 +1,71 @@
 [
   {
+    "id": "mahindra-scorpio-n",
+    "slug": "mahindra-scorpio-n",
+    "name": "Mahindra Scorpio N Car Mod",
+    "game": "BUSSID",
+    "category": "BUSSID Cars",
+    "shortDescription": "High-quality Mahindra Scorpio N 4x4 SUV car mod for Bus Simulator Indonesia with realistic interior, working lights, smooth driving physics, and zero lag.",
+    "description": "Experience the ultimate 'Big Daddy of SUVs' in Bus Simulator Indonesia with the Mahindra Scorpio N Car Mod. Featuring an eye-catching custom green paint scheme, authentic front chrome grille, detailed dashboard and tan leather interior, functional LED projector headlamps and roof rack light bar, responsive 4x4 offroad handling, authentic mStallion/mHawk engine sound, animated doors and tailgate, and optimized 60 FPS performance with zero lag.",
+    "thumbnailUrl": "/images/mods/mahindra-scorpio-n.jpg",
+    "screenshots": [
+      "/images/mods/mahindra-scorpio-n.jpg"
+    ],
+    "version": "Scorpio-N v1.0",
+    "supportedGameVersion": "BUSSID v4.0.4 - v4.3.4+",
+    "fileSize": "23.84 MB",
+    "uploadDate": "2026-11-29",
+    "downloadUrl": "https://sub4unlock.com/S/M7gk2",
+    "author": "VayZenXPlayz",
+    "downloadsCount": 1150,
+    "likesCount": 260,
+    "rating": 5,
+    "isFeatured": true,
+    "isTrending": true,
+    "badge": "NEW",
+    "features": [
+      "Ultra-detailed 3D model of Mahindra Scorpio N",
+      "Realistic tan interior with detailed dashboard and steering wheel",
+      "Working projector headlamps, fog lights, and roof carrier lights",
+      "Smooth 4x4 highway driving and rugged offroad suspension physics",
+      "Interactive moving animations (doors, wipers, and hood)",
+      "Compact 23.84 MB lightweight file optimized for zero lag at 60 FPS"
+    ],
+    "requirements": [
+      "Bus Simulator Indonesia (BUSSID) version 4.0.4 or higher installed",
+      "30MB free device storage space for the .bussidmod file",
+      "Android 7.0+ or compatible device"
+    ],
+    "installationGuide": [
+      {
+        "step": 1,
+        "title": "Download Mod File",
+        "instruction": "Click the Download button below to complete quick verification and unlock your direct download."
+      },
+      {
+        "step": 2,
+        "title": "Move to BUSSID Mods Folder",
+        "instruction": "Open ZArchiver or your File Manager, and move the downloaded .bussidmod file into Internal Storage > BUSSID > Mods directory."
+      },
+      {
+        "step": 3,
+        "title": "Activate in Garage",
+        "instruction": "Open Bus Simulator Indonesia, go to Garage, scroll to the Mahindra Scorpio N and tap 'Use' (Pakai)!"
+      }
+    ],
+    "tags": [
+      "mahindra",
+      "scorpio",
+      "scorpio n",
+      "mahindra scorpio",
+      "car mod",
+      "bussid car",
+      "suv mod",
+      "4x4 car",
+      "indian car mod"
+    ]
+  },
+  {
     "id": "toyota-innova-2021",
     "slug": "toyota-innova-2021",
     "name": "Toyota Innova 2021 Car Mod",
