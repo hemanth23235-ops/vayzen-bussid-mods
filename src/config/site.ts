@@ -10,10 +10,10 @@ export const siteConfig: SiteConfig = {
   // Easily update your YouTube channel link here:
   channelUrl: 'https://www.youtube.com/@VayZenXPlayz',
   subscribeUrl: 'https://www.youtube.com/@VayZenXPlayz?sub_confirmation=1',
-  subscribersCountText: '311',
-  subscribersCount: 311,
+  subscribersCountText: '319',
+  subscribersCount: 319,
   subscriberGoal: 500,
-  videosCountText: '240 Videos',
+  videosCountText: '245 Videos',
   discordUrl: 'https://discord.gg/3M2TCvVZp',
   instagramUrl: 'https://instagram.com/vayzenxplayz',
   twitterUrl: 'https://twitter.com/vayzenxplayz',
