@@ -20,14 +20,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [currentQuery, setCurrentQuery] = useState('');
   const pathname = usePathname();
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setCurrentQuery(window.location.search);
-    }
-  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,24 +45,16 @@ export default function Navbar() {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'All Mods', href: '/mods' },
-    { name: 'Buses', href: '/mods?category=bussid-buses' },
-    { name: 'Livery', href: '/mods?category=bussid-liveries' },
-    { name: 'Cars', href: '/mods?category=bussid-cars' },
-    { name: 'Trucks', href: '/mods?category=bussid-trucks' },
-    { name: 'Maps', href: '/mods?category=bussid-maps' },
-    { name: 'README', href: '/readme' },
+    { name: 'Categories', href: '/categories' },
+    { name: 'Tutorial Guide', href: '/readme' },
     { name: 'Request Mod', href: '/#mod-request-section' },
     { name: 'YouTube', href: '/#youtube-section' },
   ];
 
   const isActive = (href: string) => {
-    if (href === '/') return pathname === '/' && !currentQuery;
+    if (href === '/') return pathname === '/';
     if (href.startsWith('/#')) return false;
-    const [path, query] = href.split('?');
-    if (query) {
-      return pathname === path && currentQuery.includes(query);
-    }
-    return pathname === path && (!currentQuery || !currentQuery.includes('category='));
+    return pathname.startsWith(href);
   };
 
   return (
@@ -180,7 +165,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition ${
                   isActive(link.href)
-                    ? 'bg-brand-orange text-white font-semibold shadow-orange-sm'
+                    ? 'bg-gradient-to-r from-brand-cyan to-blue-600 text-dark-950 font-black shadow-cyan-sm'
                     : 'text-gray-300 hover:bg-dark-800 hover:text-white'
                 }`}
               >

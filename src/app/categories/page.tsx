@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { categories } from '@/data/categories';
 import { getAllMods } from '@/lib/mods';
-import { slugify } from '@/lib/utils';
+import { slugify, normalizeCategory } from '@/lib/utils';
 import {
   Bus,
   Truck,
@@ -40,13 +40,7 @@ export default async function CategoriesPage() {
   // Calculate mod count for each category
   const categoryWithCounts = categories.map((cat) => {
     const count = allMods.filter((m) => {
-      const modSlug = slugify(m.category);
-      return (
-        m.category.toLowerCase() === cat.name.toLowerCase() ||
-        modSlug === cat.id ||
-        (cat.id.includes('liver') && modSlug.includes('liver')) ||
-        (cat.id.includes('bus') && modSlug.includes('bus') && !cat.id.includes('liver') && !modSlug.includes('liver'))
-      );
+      return normalizeCategory(m.category) === normalizeCategory(cat.id);
     }).length;
     return {
       ...cat,

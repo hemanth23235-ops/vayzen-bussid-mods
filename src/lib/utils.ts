@@ -37,3 +37,15 @@ export function slugify(text: string): string {
     .replace(/[^\w\-]+/g, '')
     .replace(/\-\-+/g, '-');
 }
+
+export function normalizeCategory(cat?: string | null): string {
+  if (!cat) return 'all';
+  const clean = cat.toLowerCase().trim();
+  if (clean === 'all' || clean === 'all-mods' || clean === 'all bussid mods') return 'all';
+  if (clean.includes('liver')) return 'liveries';
+  if (clean.includes('car')) return 'cars';
+  if (clean.includes('truck')) return 'trucks';
+  if (clean.includes('map')) return 'maps';
+  if (clean.includes('bus')) return 'buses';
+  return clean;
+}

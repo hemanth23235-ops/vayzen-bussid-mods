@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
-import { useSearchParams } from 'next/navigation';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { ModItem } from '@/types';
 import ModCard from '@/components/mods/ModCard';
 import ModFilters from '@/components/mods/ModFilters';
 import { Bus, FilterX } from 'lucide-react';
-import { slugify } from '@/lib/utils';
+import { slugify, normalizeCategory } from '@/lib/utils';
 
 interface ModsClientProps {
   initialMods: ModItem[];
@@ -14,6 +14,7 @@ interface ModsClientProps {
 
 export default function ModsClient({ initialMods }: ModsClientProps) {
   const searchParams = useSearchParams();
+  const router = useRouter();
 
   // Initialize filters from query params if present
   const initialCategory = searchParams.get('category') || 'all';
@@ -27,6 +28,16 @@ export default function ModsClient({ initialMods }: ModsClientProps) {
     initialSort === 'latest' ? 'newest' : initialSort
   );
 
+  // Sync state with URL search params changes dynamically
+  useEffect(() => {
+    const cat = searchParams.get('category') || 'all';
+    setSelectedCategory(cat);
+    const q = searchParams.get('q') || '';
+    if (q) setSearchQuery(q);
+    const sort = searchParams.get('sort');
+    if (sort) setSelectedSort(sort === 'latest' ? 'newest' : sort);
+  }, [searchParams]);
+
   // Filtered and sorted mods calculation
   const filteredMods = useMemo(() => {
     let list = [...initialMods];
@@ -36,20 +47,11 @@ export default function ModsClient({ initialMods }: ModsClientProps) {
       list = list.filter((m) => m.isFeatured);
     }
 
-    // Filter by category
-    if (selectedCategory && selectedCategory.toLowerCase() !== 'all') {
-      const targetSlug = slugify(selectedCategory);
+    // Filter strictly by normalized category
+    const normSelected = normalizeCategory(selectedCategory);
+    if (normSelected !== 'all') {
       list = list.filter((m) => {
-        const modCatSlug = slugify(m.category);
-        return (
-          m.category.toLowerCase() === selectedCategory.toLowerCase() ||
-          modCatSlug === targetSlug ||
-          (targetSlug.includes('liver') && modCatSlug.includes('liver')) ||
-          (targetSlug.includes('bus') && modCatSlug.includes('bus') && !targetSlug.includes('liver') && !modCatSlug.includes('liver')) ||
-          (targetSlug.includes('car') && modCatSlug.includes('car')) ||
-          (targetSlug.includes('truck') && modCatSlug.includes('truck')) ||
-          (targetSlug.includes('map') && modCatSlug.includes('map'))
-        );
+        return normalizeCategory(m.category) === normSelected;
       });
     }
 
@@ -80,10 +82,24 @@ export default function ModsClient({ initialMods }: ModsClientProps) {
     return list;
   }, [initialMods, searchQuery, selectedCategory, selectedSort, filterParam]);
 
+  const handleCategoryChange = (cat: string) => {
+    setSelectedCategory(cat);
+    const params = new URLSearchParams(searchParams.toString());
+    const norm = normalizeCategory(cat);
+    if (norm === 'all') {
+      params.delete('category');
+    } else {
+      params.set('category', slugify(cat));
+    }
+    const qs = params.toString();
+    router.replace(qs ? `/mods?${qs}` : '/mods', { scroll: false });
+  };
+
   const resetFilters = () => {
     setSearchQuery('');
     setSelectedCategory('all');
     setSelectedSort('newest');
+    router.replace('/mods', { scroll: false });
   };
 
   return (
@@ -110,7 +126,7 @@ export default function ModsClient({ initialMods }: ModsClientProps) {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
+          onCategoryChange={handleCategoryChange}
           selectedSort={selectedSort}
           onSortChange={setSelectedSort}
           totalCount={filteredMods.length}

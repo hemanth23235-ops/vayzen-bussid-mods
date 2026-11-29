@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Search, X, ArrowUpDown, Bus, Truck, Car, MapPin, Layers, Sun, Gamepad2 } from 'lucide-react';
-import { slugify } from '@/lib/utils';
+import { Search, X, ArrowUpDown, Bus, Truck, Car, MapPin, Layers, Palette } from 'lucide-react';
+import { normalizeCategory } from '@/lib/utils';
 import { categories } from '@/data/categories';
 
 interface ModFiltersProps {
@@ -14,6 +14,15 @@ interface ModFiltersProps {
   onSortChange: (sort: string) => void;
   totalCount: number;
 }
+
+const categoryIcons: Record<string, React.ReactNode> = {
+  all: <Layers className="w-3.5 h-3.5" />,
+  'bussid-buses': <Bus className="w-3.5 h-3.5" />,
+  'bussid-liveries': <Palette className="w-3.5 h-3.5" />,
+  'bussid-cars': <Car className="w-3.5 h-3.5" />,
+  'bussid-trucks': <Truck className="w-3.5 h-3.5" />,
+  'bussid-maps': <MapPin className="w-3.5 h-3.5" />,
+};
 
 export default function ModFilters({
   searchQuery,
@@ -78,36 +87,36 @@ export default function ModFilters({
         </div>
       </div>
 
-      {/* Category Pills */}
+      {/* Category Filter Pills */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
         <button
           onClick={() => onCategoryChange('all')}
-          className={`px-4 py-2 rounded-xl font-bold whitespace-nowrap transition-all ${
-            selectedCategory === 'all'
+          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold whitespace-nowrap transition-all ${
+            normalizeCategory(selectedCategory) === 'all'
               ? 'bg-gradient-to-r from-brand-cyan to-blue-600 text-dark-950 font-black shadow-cyan-sm'
               : 'bg-dark-900/80 hover:bg-dark-800 text-gray-400 hover:text-white border border-dark-750/80'
           }`}
         >
-          🚌 All BUSSID Mods
+          {categoryIcons.all}
+          <span>All Mods</span>
         </button>
 
         {categories.map((cat) => {
-          const isSelected =
-            selectedCategory.toLowerCase() === cat.name.toLowerCase() ||
-            selectedCategory.toLowerCase() === cat.id.toLowerCase() ||
-            slugify(selectedCategory) === slugify(cat.name) ||
-            slugify(selectedCategory) === cat.id;
+          const isSelected = normalizeCategory(selectedCategory) === normalizeCategory(cat.id);
+          const cleanLabel = cat.name.replace(/^BUSSID\s+/i, '');
+          const icon = categoryIcons[cat.id] || <Layers className="w-3.5 h-3.5" />;
           return (
             <button
               key={cat.id}
-              onClick={() => onCategoryChange(cat.name)}
-              className={`px-3.5 py-2 rounded-xl whitespace-nowrap transition-all ${
+              onClick={() => onCategoryChange(cat.id)}
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold whitespace-nowrap transition-all ${
                 isSelected
                   ? 'bg-gradient-to-r from-brand-cyan to-blue-600 text-dark-950 font-black shadow-cyan-sm'
                   : 'bg-dark-900/80 hover:bg-dark-800 text-gray-400 hover:text-white border border-dark-750/80'
               }`}
             >
-              {cat.name}
+              {icon}
+              <span>{cleanLabel}</span>
             </button>
           );
         })}
