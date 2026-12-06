@@ -1,5 +1,70 @@
 [
   {
+    "id": "tgsrtc-bus-mod",
+    "slug": "tgsrtc-bus-mod",
+    "name": "TGSRTC Bus Mod",
+    "game": "BUSSID",
+    "category": "BUSSID Buses",
+    "shortDescription": "Official TGSRTC Express Bus Mod for Bus Simulator Indonesia featuring authentic Telangana State Road Transport Corporation livery, realistic model, detailed interior, and smooth drive.",
+    "description": "Experience authentic Telangana highway travel in Bus Simulator Indonesia with the TGSRTC Express Bus Mod. Featuring the iconic white-and-blue TGSRTC (Telangana State Road Transport Corporation) livery with authentic Telugu & English decals, detailed driver cockpit and passenger seating interior, smooth 60 FPS driving physics, animated doors and wipers, and a super-lightweight 15.26 MB file size for zero lag.",
+    "thumbnailUrl": "/images/mods/tgsrtc-bus-mod.jpg",
+    "screenshots": [
+      "/images/mods/tgsrtc-bus-mod.jpg"
+    ],
+    "version": "Express v1.0",
+    "supportedGameVersion": "BUSSID v4.0.4 - v4.3.4+",
+    "fileSize": "15.26 MB",
+    "uploadDate": "2026-12-06",
+    "downloadUrl": "https://sub4unlock.com/S/l7mdp",
+    "author": "VayZenXPlayz",
+    "downloadsCount": 980,
+    "likesCount": 215,
+    "rating": 5,
+    "isFeatured": true,
+    "isTrending": true,
+    "badge": "NEW",
+    "features": [
+      "Realistic TGSRTC Express 3D bus model with authentic Telangana State Road Transport livery",
+      "Detailed driver cockpit, conductor seat, and full passenger cabin interior",
+      "Smooth highway suspension and responsive steering handling",
+      "Premium exterior look with working fog lamps, LED headlights, and wipers",
+      "Interactive moving door and passenger animations",
+      "Ultra-lightweight 15.26 MB file optimized for 60 FPS smooth drive with zero lag"
+    ],
+    "requirements": [
+      "Bus Simulator Indonesia (BUSSID) version 4.0.4 or higher installed",
+      "20MB free device storage space for the .bussidmod file",
+      "Android 7.0+ or compatible device"
+    ],
+    "installationGuide": [
+      {
+        "step": 1,
+        "title": "Download Mod File",
+        "instruction": "Click the Download button below to complete quick verification and unlock your direct download."
+      },
+      {
+        "step": 2,
+        "title": "Move to BUSSID Mods Folder",
+        "instruction": "Open ZArchiver or your File Manager, extract if zipped, and move the .bussidmod file into Internal Storage > BUSSID > Mods directory."
+      },
+      {
+        "step": 3,
+        "title": "Activate in Garage",
+        "instruction": "Open Bus Simulator Indonesia, go to Garage, scroll to the TGSRTC Express Bus and tap 'Use' (Pakai)!"
+      }
+    ],
+    "tags": [
+      "tgsrtc",
+      "tgsrtc bus mod",
+      "tsrtc",
+      "telangana bus mod",
+      "tgsrtc express",
+      "bussid bus mod",
+      "indian bus mod",
+      "rtc bus mod"
+    ]
+  },
+  {
     "id": "mahindra-scorpio-n",
     "slug": "mahindra-scorpio-n",
     "name": "Mahindra Scorpio N Car Mod",
