@@ -84,6 +84,7 @@ export interface YouTubeStats {
   subscriberGoal: number;
   channelId: string;
   isLiveFetched: boolean;
+  source?: string;
   updatedAt: string;
 }
 
