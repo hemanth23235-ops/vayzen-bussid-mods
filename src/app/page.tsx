@@ -5,12 +5,16 @@ import CategorySection from '@/components/home/CategorySection';
 import YouTubeSection from '@/components/home/YouTubeSection';
 import ModRequestSection from '@/components/home/ModRequestSection';
 import { getFeaturedMods } from '@/lib/mods';
+import { getYouTubeStats } from '@/lib/youtube';
 import { siteConfig } from '@/config/site';
 
-export const revalidate = 60; // ISR cache update every minute
+export const revalidate = 30; // ISR cache update every 30s
 
 export default async function HomePage() {
-  const featuredMods = await getFeaturedMods();
+  const [featuredMods, youtubeStats] = await Promise.all([
+    getFeaturedMods(),
+    getYouTubeStats(30),
+  ]);
 
   const websiteSchema = {
     '@context': 'https://schema.org',
@@ -33,7 +37,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
       {/* Hero Section */}
-      <HeroSection />
+      <HeroSection initialStats={youtubeStats} />
 
       {/* Featured Mods Showcase */}
       <FeaturedModsSection mods={featuredMods} />
@@ -45,7 +49,7 @@ export default async function HomePage() {
       <ModRequestSection />
 
       {/* YouTube Channel & Video Showcase */}
-      <YouTubeSection />
+      <YouTubeSection initialStats={youtubeStats} />
     </div>
   );
 }

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 import {
@@ -9,9 +11,16 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { YouTubeStats } from '@/types';
+import { useYouTubeStats } from '@/hooks/useYouTubeStats';
 import YouTubeIcon from '@/components/common/YouTubeIcon';
 
-export default function YouTubeSection() {
+interface YouTubeSectionProps {
+  initialStats?: YouTubeStats;
+}
+
+export default function YouTubeSection({ initialStats }: YouTubeSectionProps) {
+  const ytStats = useYouTubeStats(initialStats);
   // Official VayZenXPlayz YouTube channel videos
   const showcaseVideos = [
     {
@@ -102,16 +111,20 @@ export default function YouTubeSection() {
                 </p>
 
                 {/* Stats row */}
-                <div className="flex items-center justify-center sm:justify-start gap-4 pt-1 text-xs text-gray-300">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-1 text-xs text-gray-300">
                   <div className="flex items-center gap-1.5">
                     <Users className="w-4 h-4 text-brand-cyan" />
-                    <span className="font-bold text-white">{siteConfig.subscribersCountText}</span> Subscribers
+                    <span className="font-bold text-white">{ytStats.subscribersCountText}</span> Subscribers
                   </div>
                   <span className="text-gray-600">•</span>
                   <div className="flex items-center gap-1.5">
                     <Film className="w-4 h-4 text-brand-cyan" />
-                    <span className="font-bold text-white">{siteConfig.videosCountText}</span>
+                    <span className="font-bold text-white">{ytStats.videosCountText}</span>
                   </div>
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-bold text-emerald-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    LIVE SYNC
+                  </span>
                 </div>
               </div>
             </div>
@@ -141,10 +154,10 @@ export default function YouTubeSection() {
             </div>
           </div>
 
-          {/* 500 Subscribers Goal Progress Bar */}
+          {/* Dynamic Subscribers Goal Progress Bar */}
           {(() => {
-            const currentSubs = siteConfig.subscribersCount || 311;
-            const goalSubs = siteConfig.subscriberGoal || 500;
+            const currentSubs = ytStats.subscribersCount;
+            const goalSubs = ytStats.subscriberGoal;
             const progressPercent = Math.min(100, Math.round((currentSubs / goalSubs) * 100));
             const remainingSubs = Math.max(0, goalSubs - currentSubs);
 
@@ -189,7 +202,7 @@ export default function YouTubeSection() {
                     <span className="flex items-center gap-1.5">
                       <span>🎉</span>
                       <span>
-                        <strong className="text-gray-300">Special Community Milestone:</strong> Reaching 500 subscribers unlocks exclusive private BUSSID bus & truck mods!
+                        <strong className="text-gray-300">Special Community Milestone:</strong> Reaching {goalSubs} subscribers unlocks exclusive private BUSSID bus & truck mods!
                       </span>
                     </span>
                     <a

@@ -17,12 +17,20 @@ import {
 } from 'lucide-react';
 import YouTubeIcon from '@/components/common/YouTubeIcon';
 import { siteConfig } from '@/config/site';
+import { YouTubeStats } from '@/types';
+import { useYouTubeStats } from '@/hooks/useYouTubeStats';
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  initialStats?: YouTubeStats;
+}
+
+export default function HeroSection({ initialStats }: HeroSectionProps) {
+  const ytStats = useYouTubeStats(initialStats);
+
   const stats = [
     { label: 'Official Channel', value: `${siteConfig.channelName}`, icon: Bus },
-    { label: 'YouTube Videos', value: siteConfig.videosCountText, icon: Download },
-    { label: 'YouTube Subscribers', value: siteConfig.subscribersCountText, icon: Users },
+    { label: 'YouTube Videos', value: ytStats.videosCountText, icon: Download },
+    { label: 'YouTube Subscribers', value: ytStats.subscribersCountText, icon: Users },
     { label: 'Clean .bussidmod Files', value: '100% Safe', icon: ShieldCheck },
   ];
 

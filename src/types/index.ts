@@ -60,6 +60,7 @@ export interface SiteConfig {
   description: string;
   url: string;
   channelName: string;
+  channelId?: string;
   channelUrl: string;
   subscribeUrl: string;
   subscribersCountText: string;
@@ -71,7 +72,19 @@ export interface SiteConfig {
   contactEmail: string;
   turnstileSiteKey?: string;
   subscribersCount?: number;
+  videosCount?: number;
   subscriberGoal?: number;
+}
+
+export interface YouTubeStats {
+  subscribersCount: number;
+  subscribersCountText: string;
+  videosCount: number;
+  videosCountText: string;
+  subscriberGoal: number;
+  channelId: string;
+  isLiveFetched: boolean;
+  updatedAt: string;
 }
 
 export interface ModRequest {
