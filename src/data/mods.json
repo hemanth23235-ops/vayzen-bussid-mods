@@ -1,5 +1,69 @@
 [
   {
+    "id": "ashok-leyland-shyamoli-bus",
+    "slug": "ashok-leyland-shyamoli-bus",
+    "name": "Ashok Leyland Shyamoli Bus Mod",
+    "game": "BUSSID",
+    "category": "BUSSID Buses",
+    "shortDescription": "Realistic Ashok Leyland Shyamoli luxury coach bus mod for Bus Simulator Indonesia featuring HD Shyamoli livery, detailed driver cockpit & passenger interior, and smooth 60 FPS gameplay.",
+    "description": "Hit the highways in Bus Simulator Indonesia with the Ashok Leyland Shyamoli Bus Mod. Built with a realistic luxury coach body, crisp HD cream-and-orange Shyamoli Paribahan livery, detailed steering cockpit and passenger seating interior, working projector headlamps, animated entry door and wipers, and a lightweight 19.09 MB package tuned for smooth zero-lag gameplay.",
+    "thumbnailUrl": "/images/mods/ashok-leyland-shyamoli-bus.jpg",
+    "screenshots": [
+      "/images/mods/ashok-leyland-shyamoli-bus.jpg"
+    ],
+    "version": "Shyamoli v1.0",
+    "supportedGameVersion": "BUSSID v4.0.4 - v4.3.4+",
+    "fileSize": "19.09 MB",
+    "uploadDate": "2026-12-13",
+    "downloadUrl": "https://sub4unlock.com/S/J7trw",
+    "author": "VayZenXPlayz",
+    "downloadsCount": 890,
+    "likesCount": 195,
+    "rating": 5,
+    "isFeatured": true,
+    "isTrending": true,
+    "badge": "NEW",
+    "features": [
+      "Realistic Ashok Leyland luxury coach 3D model",
+      "Crisp HD Shyamoli livery with authentic decals and windshield banner",
+      "Detailed driver cockpit dashboard and comfortable passenger interior",
+      "Smooth highway suspension and responsive steering gameplay",
+      "Working animated passenger door, LED headlights, and wipers",
+      "Lightweight 19.09 MB file optimized for lag-free 60 FPS performance"
+    ],
+    "requirements": [
+      "Bus Simulator Indonesia (BUSSID) version 4.0.4 or higher installed",
+      "25MB free device storage space for the .bussidmod file",
+      "Android 7.0+ or compatible device"
+    ],
+    "installationGuide": [
+      {
+        "step": 1,
+        "title": "Download Mod File",
+        "instruction": "Click the Download button below to complete quick verification and unlock your direct download."
+      },
+      {
+        "step": 2,
+        "title": "Move to BUSSID Mods Folder",
+        "instruction": "Open ZArchiver or your File Manager, extract if zipped, and move the .bussidmod file into Internal Storage > BUSSID > Mods directory."
+      },
+      {
+        "step": 3,
+        "title": "Activate in Garage",
+        "instruction": "Open Bus Simulator Indonesia, go to Garage, scroll to the Ashok Leyland Shyamoli Bus and tap 'Use' (Pakai)!"
+      }
+    ],
+    "tags": [
+      "ashok leyland",
+      "shyamoli",
+      "shyamoli bus mod",
+      "ashok leyland shyamoli",
+      "bussid bus mod",
+      "indian bus mod",
+      "luxury coach bussid"
+    ]
+  },
+  {
     "id": "tgsrtc-bus-mod",
     "slug": "tgsrtc-bus-mod",
     "name": "TGSRTC Bus Mod",
