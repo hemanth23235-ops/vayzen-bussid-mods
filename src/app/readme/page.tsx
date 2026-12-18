@@ -103,9 +103,9 @@ export default function ReadmePage() {
   ];
 
   return (
-    <div className="pt-28 pb-24 bg-dark-950 min-h-screen text-gray-300">
+    <div className="relative overflow-x-hidden pt-28 pb-24 bg-dark-950 min-h-screen text-gray-300">
       {/* Background Decorative Lighting */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-brand-cyan/8 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-full max-w-[700px] h-[350px] bg-brand-cyan/8 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Breadcrumb Navigation */}
