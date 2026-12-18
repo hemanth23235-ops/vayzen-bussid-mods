@@ -1,13 +1,33 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/common/ScrollToTop';
+import PwaInstallPrompt from '@/components/common/PwaInstallPrompt';
 import { Analytics } from '@vercel/analytics/react';
 import { siteConfig } from '@/config/site';
 
+export const viewport: Viewport = {
+  themeColor: '#06080d',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'VayZenXPlays',
+  },
+  icons: {
+    icon: [
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   title: {
     default: `${siteConfig.name} - Premium Bus Simulator Indonesia Mods, Liveries & Maps`,
     template: `%s | ${siteConfig.name}`,
@@ -74,6 +94,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <ScrollToTop />
+        <PwaInstallPrompt />
         <Analytics />
       </body>
     </html>
