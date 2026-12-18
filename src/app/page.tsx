@@ -4,6 +4,7 @@ import FeaturedModsSection from '@/components/home/FeaturedModsSection';
 import CategorySection from '@/components/home/CategorySection';
 import YouTubeSection from '@/components/home/YouTubeSection';
 import ModRequestSection from '@/components/home/ModRequestSection';
+import AdSlot from '@/components/common/AdSlot';
 import { getFeaturedMods } from '@/lib/mods';
 import { getYouTubeStats } from '@/lib/youtube';
 import { siteConfig } from '@/config/site';
@@ -44,6 +45,9 @@ export default async function HomePage() {
 
       {/* Game Categories */}
       <CategorySection />
+
+      {/* Responsive Ad Slot (renders once AdSense slot ID is configured) */}
+      <AdSlot slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} format="horizontal" />
 
       {/* Subscriber Community Mod Request Form */}
       <ModRequestSection />

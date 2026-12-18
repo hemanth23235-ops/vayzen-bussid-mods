@@ -143,6 +143,11 @@ export default function Footer() {
                   README & Guide
                 </Link>
               </li>
+              <li>
+                <Link href="/contact" className="hover:text-brand-cyan transition">
+                  Contact Us
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -192,16 +197,36 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Disclaimer & Copyright */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-          <div className="flex items-center gap-2 text-center md:text-left">
-            <ShieldAlert className="w-4 h-4 text-brand-cyan shrink-0" />
-            <span>
-              Disclaimer: VayZenXPlayz BUSSID Mods is a fan portal. Bus Simulator Indonesia is a trademark of Maleo. All mods and liveries are fan-created for entertainment.
-            </span>
+        {/* Legal Links & Copyright */}
+        <div className="pt-8 space-y-4 text-xs text-gray-500">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 text-xs text-gray-400">
+            <Link href="/privacy-policy" className="hover:text-brand-cyan transition">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-brand-cyan transition">
+              Terms of Service
+            </Link>
+            <Link href="/dmca" className="hover:text-brand-cyan transition">
+              DMCA & Copyright
+            </Link>
+            <Link href="/contact" className="hover:text-brand-cyan transition">
+              Contact Us
+            </Link>
+            <Link href="/about" className="hover:text-brand-cyan transition">
+              About
+            </Link>
           </div>
-          <div className="shrink-0 text-center md:text-right">
-            <p>© {currentYear} VayZenXPlayz Studio. All rights reserved.</p>
+
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-center md:text-left">
+              <ShieldAlert className="w-4 h-4 text-brand-cyan shrink-0" />
+              <span>
+                Disclaimer: VayZenXPlayz BUSSID Mods is a fan portal. Bus Simulator Indonesia is a trademark of Maleo. All mods and liveries are fan-created for entertainment.
+              </span>
+            </div>
+            <div className="shrink-0 text-center md:text-right">
+              <p>© {currentYear} VayZenXPlayz Studio. All rights reserved.</p>
+            </div>
           </div>
         </div>
       </div>

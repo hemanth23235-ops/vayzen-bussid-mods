@@ -71,6 +71,7 @@ export interface SiteConfig {
   telegramUrl: string;
   contactEmail: string;
   turnstileSiteKey?: string;
+  adsenseClientId?: string;
   subscribersCount?: number;
   videosCount?: number;
   subscriberGoal?: number;

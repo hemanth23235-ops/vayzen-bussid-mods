@@ -22,6 +22,7 @@ export const siteConfig: SiteConfig = {
   telegramUrl: 'https://t.me/vayzenxplayzmods',
   contactEmail: 'contact.vayzenxplayz@gmail.com',
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGXKxG5yZk13BEEd',
+  adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '',
 };
 
 export const navItems = [

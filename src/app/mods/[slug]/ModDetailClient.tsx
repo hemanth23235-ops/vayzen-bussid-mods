@@ -26,6 +26,7 @@ import { ModItem } from '@/types';
 import { formatNumber, formatDate } from '@/lib/utils';
 import ModCard from '@/components/mods/ModCard';
 import DownloadModal from '@/components/mods/DownloadModal';
+import AdSlot from '@/components/common/AdSlot';
 import { siteConfig } from '@/config/site';
 import YouTubeIcon from '@/components/common/YouTubeIcon';
 
@@ -415,6 +416,9 @@ export default function ModDetailClient({ mod, relatedMods }: ModDetailClientPro
             </div>
           </div>
         </div>
+
+        {/* Responsive Ad Slot safely separated from Download button */}
+        <AdSlot slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_MOD} format="horizontal" className="mt-10 px-0" />
 
         {/* Related / Recommended Mods Section */}
         {relatedMods && relatedMods.length > 0 && (

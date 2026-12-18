@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -84,6 +85,13 @@ export const metadata: Metadata = {
   verification: {
     google: 'p6-Vyn-peef6wNL2wJCV2enxwwVzKohc2D04GVffWnU',
   },
+  ...(siteConfig.adsenseClientId
+    ? {
+        other: {
+          'google-adsense-account': siteConfig.adsenseClientId,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -94,6 +102,14 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="bg-dark-950 text-gray-100 min-h-screen flex flex-col antialiased selection:bg-brand-orange selection:text-white">
+        {siteConfig.adsenseClientId && (
+          <Script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteConfig.adsenseClientId}`}
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        )}
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
