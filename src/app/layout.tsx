@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -101,15 +100,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className="bg-dark-950 text-gray-100 min-h-screen flex flex-col antialiased selection:bg-brand-orange selection:text-white">
+      <head>
         {siteConfig.adsenseClientId && (
-          <Script
+          <script
             async
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteConfig.adsenseClientId}`}
             crossOrigin="anonymous"
-            strategy="afterInteractive"
           />
         )}
+      </head>
+      <body className="bg-dark-950 text-gray-100 min-h-screen flex flex-col antialiased selection:bg-brand-orange selection:text-white">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
