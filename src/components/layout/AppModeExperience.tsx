@@ -19,6 +19,7 @@ export default function AppModeExperience() {
 
     const urlParams = new URLSearchParams(window.location.search);
     const fromPwaUrl = urlParams.get('source') === 'pwa';
+    const fromTwaApp = document.referrer.startsWith('android-app://');
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
@@ -26,14 +27,14 @@ export default function AppModeExperience() {
     let storedAppMode = false;
     try {
       storedAppMode = sessionStorage.getItem(APP_SESSION_KEY) === '1';
-      if (isStandalone || fromPwaUrl) {
+      if (isStandalone || fromPwaUrl || fromTwaApp) {
         sessionStorage.setItem(APP_SESSION_KEY, '1');
       }
     } catch {
       // Ignore storage failures
     }
 
-    const activeAppMode = isStandalone || fromPwaUrl || storedAppMode;
+    const activeAppMode = isStandalone || fromPwaUrl || fromTwaApp || storedAppMode;
     setIsAppMode(activeAppMode);
 
     if (activeAppMode) {

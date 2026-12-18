@@ -27,7 +27,14 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/admin') ||
+    url.pathname.startsWith('/downloads/') ||
+    url.pathname.startsWith('/.well-known/')
+  ) {
+    return;
+  }
 
   // Always fetch fresh HTML pages & assets from network first so app updates appear immediately
   const fetchPromise =

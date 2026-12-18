@@ -48,6 +48,7 @@ export default function PwaInstallPrompt() {
 
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches ||
+      document.referrer.startsWith('android-app://') ||
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -199,21 +200,22 @@ export default function PwaInstallPrompt() {
             </div>
 
             <div className="mt-3 flex items-center gap-2">
-              {hasNativePrompt ? (
-                <button
-                  onClick={handleInstallClick}
-                  disabled={installing}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-cyan to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-dark-950 font-black text-xs flex items-center justify-center gap-2 shadow-cyan-sm transition active:scale-[0.98]"
+              {!isIos ? (
+                <a
+                  href="/downloads/bussid-mods.apk"
+                  download="BUSSID-Mods.apk"
+                  onClick={() => setShowBanner(false)}
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-dark-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg transition active:scale-[0.98]"
                 >
                   <Download className="w-4 h-4" />
-                  <span>{installing ? 'Installing...' : 'Install BUSSID Mods App'}</span>
-                </button>
+                  <span>Download APK (3.8 MB)</span>
+                </a>
               ) : (
                 <button
                   onClick={() => setShowModal(true)}
                   className="flex-1 py-2 px-3 rounded-xl bg-dark-850 border border-dark-700 text-xs text-gray-200 flex items-center justify-center gap-2"
                 >
-                  {isIos ? <Share className="w-4 h-4 text-brand-cyan" /> : <Smartphone className="w-4 h-4 text-brand-cyan" />}
+                  <Share className="w-4 h-4 text-brand-cyan" />
                   <span>How to Install App</span>
                 </button>
               )}

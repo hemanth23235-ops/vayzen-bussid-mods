@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.vayzen_bussid_mods.twa",
+        "sha256_cert_fingerprints": ["ED:22:22:CB:0C:80:A8:06:C9:4D:9F:99:7E:EE:B7:6A:44:95:E7:62:1C:1A:68:4D:DE:9E:2F:7B:7E:AF:B6:A8"]
+      }
+    }]
