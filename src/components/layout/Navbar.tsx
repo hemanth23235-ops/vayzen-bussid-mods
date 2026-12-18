@@ -14,6 +14,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import YouTubeIcon from '@/components/common/YouTubeIcon';
+import InstallAppButton from '@/components/common/InstallAppButton';
 import { siteConfig } from '@/config/site';
 import SearchModal from '@/components/common/SearchModal';
 
@@ -154,6 +155,9 @@ export default function Navbar() {
                 </kbd>
               </button>
 
+              {/* Get Android App CTA */}
+              <InstallAppButton variant="navbar" />
+
               {/* YouTube Subscribe CTA */}
               <a
                 href={siteConfig.subscribeUrl}
@@ -196,6 +200,10 @@ export default function Navbar() {
             ))}
 
             <div className="pt-3 border-t border-dark-800 flex flex-col gap-2">
+              <div onClick={() => setMobileMenuOpen(false)}>
+                <InstallAppButton variant="drawer" />
+              </div>
+
               <a
                 href={siteConfig.subscribeUrl}
                 target="_blank"

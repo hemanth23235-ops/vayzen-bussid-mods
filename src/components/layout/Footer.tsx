@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import YouTubeIcon from '@/components/common/YouTubeIcon';
 import DiscordIcon from '@/components/common/DiscordIcon';
+import InstallAppButton from '@/components/common/InstallAppButton';
 import { siteConfig } from '@/config/site';
 
 export default function Footer() {
@@ -187,6 +188,7 @@ export default function Footer() {
               <ShieldAlert className="w-4 h-4 text-emerald-400 shrink-0" />
               <span className="font-semibold">100% Virus-Free & Safe</span>
             </div>
+            <InstallAppButton variant="footer" />
           </div>
         </div>
 

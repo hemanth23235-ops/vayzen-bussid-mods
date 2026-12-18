@@ -16,6 +16,7 @@ import {
   Palette,
 } from 'lucide-react';
 import YouTubeIcon from '@/components/common/YouTubeIcon';
+import InstallAppButton from '@/components/common/InstallAppButton';
 import { siteConfig } from '@/config/site';
 import { YouTubeStats } from '@/types';
 import { useYouTubeStats } from '@/hooks/useYouTubeStats';
@@ -109,6 +110,9 @@ export default function HeroSection({ initialStats }: HeroSectionProps) {
             <YouTubeIcon className="w-5 h-5" />
             <span>Subscribe on YouTube</span>
           </a>
+
+          {/* Download Android App */}
+          <InstallAppButton variant="hero" />
         </div>
 
         {/* Stats Row */}
