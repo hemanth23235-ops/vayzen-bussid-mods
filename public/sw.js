@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vayzen-bussid-v1';
+const CACHE_NAME = 'bussid-mods-app-v2';
 const PRECACHE_URLS = [
   '/',
   '/mods',

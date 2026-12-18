@@ -4,6 +4,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/common/ScrollToTop';
 import PwaInstallPrompt from '@/components/common/PwaInstallPrompt';
+import AppModeExperience from '@/components/layout/AppModeExperience';
 import { Analytics } from '@vercel/analytics/react';
 import { siteConfig } from '@/config/site';
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'VayZenXPlays',
+    title: 'BUSSID Mods',
   },
   icons: {
     icon: [
@@ -95,6 +96,7 @@ export default function RootLayout({
         <Footer />
         <ScrollToTop />
         <PwaInstallPrompt />
+        <AppModeExperience />
         <Analytics />
       </body>
     </html>

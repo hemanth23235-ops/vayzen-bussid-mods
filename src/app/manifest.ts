@@ -3,8 +3,8 @@ import { siteConfig } from '@/config/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: siteConfig.name,
-    short_name: 'VayZenXPlays',
+    name: 'BUSSID Mods',
+    short_name: 'BUSSID Mods',
     description: siteConfig.description,
     start_url: '/?source=pwa',
     scope: '/',

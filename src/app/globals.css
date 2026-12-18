@@ -99,3 +99,33 @@ body {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+/* Native Android/iOS Standalone App Mode Styling */
+.app-only-flex {
+  display: none;
+}
+
+html.is-app-mode {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+html.is-app-mode .web-only {
+  display: none !important;
+}
+
+html.is-app-mode .app-only-flex {
+  display: flex;
+}
+
+html.is-app-mode .site-footer {
+  display: none;
+}
+
+html.is-app-mode main {
+  padding-bottom: 5.5rem;
+}
+
+html.is-app-mode .app-scroll-top {
+  bottom: 5.25rem;
+}

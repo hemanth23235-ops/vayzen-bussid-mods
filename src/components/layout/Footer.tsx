@@ -51,7 +51,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-dark-950 border-t border-dark-800/80 pt-16 pb-10 text-gray-400 text-sm relative">
+    <footer className="site-footer bg-dark-950 border-t border-dark-800/80 pt-16 pb-10 text-gray-400 text-sm relative">
       {/* Top subtle cyan accent line */}
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-brand-cyan/40 to-transparent" />
 

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Flame,
   Search,
@@ -11,6 +11,7 @@ import {
   X,
   Bus,
   ShieldCheck,
+  ArrowLeft,
 } from 'lucide-react';
 import YouTubeIcon from '@/components/common/YouTubeIcon';
 import { siteConfig } from '@/config/site';
@@ -21,6 +22,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,34 +70,54 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-cyan via-brand-orange to-brand-crimson p-[2px] shadow-cyan-sm group-hover:shadow-cyan-glow transition-all duration-300 transform group-hover:scale-105 shrink-0 overflow-hidden">
-                <Image
-                  src="/images/channel-avatar.jpg"
-                  alt="VayZenXPlayz"
-                  width={44}
-                  height={44}
-                  className="w-full h-full object-cover rounded-[14px]"
-                />
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-xl tracking-tight text-white group-hover:text-brand-cyan transition">
-                    VAYZEN<span className="text-brand-cyan font-black">X</span>PLAYS
-                  </span>
-                  <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 uppercase tracking-widest shadow-sm">
-                    STUDIO
-                  </span>
+            {/* Left: App Back button (on subpages in app mode) + Logo */}
+            <div className="flex items-center gap-2.5">
+              {pathname !== '/' && (
+                <button
+                  onClick={() => router.back()}
+                  aria-label="Go back"
+                  className="app-only-flex items-center justify-center w-9 h-9 rounded-xl bg-dark-900 border border-dark-750 text-gray-200 hover:text-brand-cyan transition active:scale-95"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+              )}
+
+              <Link href="/" className="flex items-center gap-3 group">
+                <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-cyan via-brand-orange to-brand-crimson p-[2px] shadow-cyan-sm group-hover:shadow-cyan-glow transition-all duration-300 transform group-hover:scale-105 shrink-0 overflow-hidden">
+                  <Image
+                    src="/images/channel-avatar.jpg"
+                    alt="VayZenXPlayz"
+                    width={44}
+                    height={44}
+                    className="w-full h-full object-cover rounded-[14px]"
+                  />
                 </div>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[10px] text-gray-400 font-medium tracking-wide">
-                    Premium BUSSID Simulation Hub
-                  </span>
+                <div className="flex flex-col">
+                  <div className="web-only flex items-center gap-2">
+                    <span className="font-extrabold text-xl tracking-tight text-white group-hover:text-brand-cyan transition">
+                      VAYZEN<span className="text-brand-cyan font-black">X</span>PLAYS
+                    </span>
+                    <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 uppercase tracking-widest shadow-sm">
+                      STUDIO
+                    </span>
+                  </div>
+                  <div className="app-only-flex items-center gap-2">
+                    <span className="font-extrabold text-lg tracking-tight text-white">
+                      BUSSID <span className="text-brand-cyan font-black">MODS</span>
+                    </span>
+                    <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 uppercase tracking-widest">
+                      APP
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-[10px] text-gray-400 font-medium tracking-wide">
+                      VayZenXPlays Official Hub
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </div>
 
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center gap-1.5 bg-dark-900/90 px-3 py-1.5 rounded-full border border-dark-700/80 shadow-2xl backdrop-blur-md">
@@ -143,10 +165,10 @@ export default function Navbar() {
                 <span>Subscribe</span>
               </a>
 
-              {/* Mobile Menu Button */}
+              {/* Mobile Menu Button (hidden in installed app mode where bottom nav is shown) */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 rounded-lg bg-dark-850 hover:bg-dark-750 text-gray-300 hover:text-white border border-dark-700 transition"
+                className="web-only md:hidden p-2 rounded-lg bg-dark-850 hover:bg-dark-750 text-gray-300 hover:text-white border border-dark-700 transition"
                 aria-label="Toggle Navigation"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

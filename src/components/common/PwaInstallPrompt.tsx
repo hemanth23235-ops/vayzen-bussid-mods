@@ -128,16 +128,16 @@ export default function PwaInstallPrompt() {
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30">
-                OFFICIAL APP
+                ANDROID APP
               </span>
             </div>
             <h4 className="text-sm font-extrabold text-white leading-tight">
-              Install VayZenXPlays Mods
+              Install BUSSID Mods
             </h4>
             <p className="text-[11px] text-gray-400 leading-snug">
               {isIos && !deferredPrompt
-                ? 'Tap Share below, then select "Add to Home Screen" for 1-tap BUSSID mod access.'
-                : 'Add to your Android home screen for fast 1-tap BUSSID mod downloads & alerts.'}
+                ? 'Tap Share below, then select "Add to Home Screen" for the BUSSID Mods app.'
+                : 'Get the standalone BUSSID Mods app with bottom navigation & 1-tap downloads.'}
             </p>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default function PwaInstallPrompt() {
               className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-cyan to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-dark-950 font-black text-xs flex items-center justify-center gap-2 shadow-cyan-sm transition active:scale-[0.98]"
             >
               <Download className="w-4 h-4" />
-              <span>{installing ? 'Installing...' : 'Install Android App'}</span>
+              <span>{installing ? 'Installing...' : 'Install BUSSID Mods App'}</span>
             </button>
           ) : (
             <div className="flex-1 py-2 px-3 rounded-xl bg-dark-850 border border-dark-700 text-xs text-gray-200 flex items-center justify-center gap-2">
