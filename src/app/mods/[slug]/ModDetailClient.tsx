@@ -87,21 +87,21 @@ export default function ModDetailClient({ mod, relatedMods }: ModDetailClientPro
   const shareText = encodeURIComponent(`Download ${mod.name} for ${mod.game} on VayZenXPlayz Mods!`);
 
   return (
-    <div className="pt-24 pb-20 bg-dark-950 min-h-screen">
+    <div className="pt-24 pb-20 bg-dark-950 min-h-screen overflow-x-hidden">
       {/* Breadcrumb Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex items-center gap-2 text-xs text-gray-400">
-          <a href="/" className="hover:text-white transition">
+        <div className="flex items-center gap-2 text-xs text-gray-400 min-w-0">
+          <a href="/" className="hover:text-white transition shrink-0">
             Home
           </a>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
-          <a href="/mods" className="hover:text-white transition">
+          <ChevronRight className="w-3.5 h-3.5 text-gray-600 shrink-0" />
+          <a href="/mods" className="hover:text-white transition shrink-0">
             Mods
           </a>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
-          <span className="text-brand-cyan font-bold">{mod.game}</span>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
-          <span className="text-gray-300 truncate max-w-xs">{mod.name}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-gray-600 shrink-0" />
+          <span className="text-brand-cyan font-bold shrink-0">{mod.game}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-gray-600 shrink-0" />
+          <span className="text-gray-300 truncate min-w-0">{mod.name}</span>
         </div>
       </div>
 

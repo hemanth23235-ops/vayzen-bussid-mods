@@ -63,56 +63,56 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 w-full overflow-x-clip z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-dark-950/90 backdrop-blur-md border-b border-dark-700/80 shadow-lg shadow-black/40 py-3'
-            : 'bg-dark-950/40 backdrop-blur-sm border-b border-white/5 py-4'
+            ? 'bg-dark-950/90 backdrop-blur-md border-b border-dark-700/80 shadow-lg shadow-black/40 py-2.5 sm:py-3'
+            : 'bg-dark-950/40 backdrop-blur-sm border-b border-white/5 py-3 sm:py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-2">
             {/* Left: App Back button (on subpages in app mode) + Logo */}
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 min-w-0">
               {pathname !== '/' && (
                 <button
                   onClick={() => router.back()}
                   aria-label="Go back"
-                  className="app-only-flex items-center justify-center w-9 h-9 rounded-xl bg-dark-900 border border-dark-750 text-gray-200 hover:text-brand-cyan transition active:scale-95"
+                  className="app-only-flex shrink-0 items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-dark-900 border border-dark-750 text-gray-200 hover:text-brand-cyan transition active:scale-95"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
               )}
 
-              <Link href="/" className="flex items-center gap-3 group">
-                <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-cyan via-brand-orange to-brand-crimson p-[2px] shadow-cyan-sm group-hover:shadow-cyan-glow transition-all duration-300 transform group-hover:scale-105 shrink-0 overflow-hidden">
+              <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
+                <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-brand-cyan via-brand-orange to-brand-crimson p-[2px] shadow-cyan-sm group-hover:shadow-cyan-glow transition-all duration-300 transform group-hover:scale-105 shrink-0 overflow-hidden">
                   <Image
                     src="/images/channel-avatar.jpg"
                     alt="VayZenXPlayz"
                     width={44}
                     height={44}
-                    className="w-full h-full object-cover rounded-[14px]"
+                    className="w-full h-full object-cover rounded-[10px] sm:rounded-[14px]"
                   />
                 </div>
-                <div className="flex flex-col">
-                  <div className="web-only flex items-center gap-2">
-                    <span className="font-extrabold text-xl tracking-tight text-white group-hover:text-brand-cyan transition">
+                <div className="flex flex-col min-w-0">
+                  <div className="web-only flex items-center gap-1.5 sm:gap-2">
+                    <span className="font-extrabold text-base sm:text-xl tracking-tight text-white group-hover:text-brand-cyan transition truncate">
                       VAYZEN<span className="text-brand-cyan font-black">X</span>PLAYS
                     </span>
-                    <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 uppercase tracking-widest shadow-sm">
+                    <span className="hidden sm:inline-block text-[9px] font-black px-2 py-0.5 rounded-full bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 uppercase tracking-widest shadow-sm shrink-0">
                       STUDIO
                     </span>
                   </div>
-                  <div className="app-only-flex items-center gap-2">
-                    <span className="font-extrabold text-lg tracking-tight text-white">
+                  <div className="app-only-flex items-center gap-1.5 sm:gap-2">
+                    <span className="font-extrabold text-base sm:text-lg tracking-tight text-white truncate">
                       BUSSID <span className="text-brand-cyan font-black">MODS</span>
                     </span>
-                    <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 uppercase tracking-widest">
+                    <span className="text-[9px] font-black px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 uppercase tracking-widest shrink-0">
                       APP
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[10px] text-gray-400 font-medium tracking-wide">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                    <span className="text-[9px] sm:text-[10px] text-gray-400 font-medium tracking-wide truncate">
                       VayZenXPlays Official Hub
                     </span>
                   </div>
@@ -141,12 +141,13 @@ export default function Navbar() {
             </nav>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               {/* Quick Search Button */}
               <button
                 onClick={() => setSearchOpen(true)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-900/80 hover:bg-dark-800 text-gray-300 hover:text-white border border-dark-700/80 hover:border-brand-cyan/40 transition group text-sm"
+                className="flex items-center gap-2 p-2 sm:px-3 sm:py-1.5 rounded-full bg-dark-900/80 hover:bg-dark-800 text-gray-300 hover:text-white border border-dark-700/80 hover:border-brand-cyan/40 transition group text-sm"
                 title="Search BUSSID mods (Ctrl + K)"
+                aria-label="Search BUSSID mods"
               >
                 <Search className="w-3.5 h-3.5 text-brand-cyan group-hover:scale-110 transition" />
                 <span className="hidden sm:inline text-xs text-gray-400 font-medium">Search...</span>
@@ -172,10 +173,10 @@ export default function Navbar() {
               {/* Mobile Menu Button (hidden in installed app mode where bottom nav is shown) */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="web-only md:hidden p-2 rounded-lg bg-dark-850 hover:bg-dark-750 text-gray-300 hover:text-white border border-dark-700 transition"
+                className="web-only md:hidden p-1.5 sm:p-2 rounded-lg bg-dark-850 hover:bg-dark-750 text-gray-300 hover:text-white border border-dark-700 transition"
                 aria-label="Toggle Navigation"
               >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
               </button>
             </div>
           </div>

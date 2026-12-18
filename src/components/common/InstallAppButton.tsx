@@ -19,7 +19,7 @@ export default function InstallAppButton({ variant = 'hero' }: InstallAppButtonP
       <button
         type="button"
         onClick={triggerAppInstallModal}
-        className="web-only flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 hover:text-emerald-200 border border-emerald-500/40 text-xs font-bold transition shadow-sm"
+        className="web-only flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 hover:text-emerald-200 border border-emerald-500/40 text-xs font-bold transition shadow-sm shrink-0"
         title="Install BUSSID Mods Android App"
       >
         <Smartphone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />

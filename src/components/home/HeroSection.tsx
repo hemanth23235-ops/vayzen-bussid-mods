@@ -63,7 +63,7 @@ export default function HeroSection({ initialStats }: HeroSectionProps) {
         </div>
 
         {/* Main Hero Title with Automotive Studio Styling */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white uppercase leading-[1.08]">
+        <h1 className="text-3xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white uppercase leading-[1.08]">
           UPGRADE YOUR{' '}
           <span className="bg-gradient-to-r from-brand-cyan via-sky-300 to-blue-500 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(0,229,255,0.45)]">
             BUSSID
