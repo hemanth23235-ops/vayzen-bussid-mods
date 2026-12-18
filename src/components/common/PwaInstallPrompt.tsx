@@ -24,9 +24,23 @@ export default function PwaInstallPrompt() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
+    let swRegistration: ServiceWorkerRegistration | null = null;
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      navigator.serviceWorker
+        .register('/sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          swRegistration = reg;
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
     }
+
+    const handleVisibilityCheck = () => {
+      if (document.visibilityState === 'visible' && swRegistration) {
+        swRegistration.update().catch(() => {});
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityCheck);
 
     const ua = window.navigator.userAgent;
     const iosDevice = /iPad|iPhone|iPod/.test(ua) && !(window as Window & { MSStream?: unknown }).MSStream;
@@ -103,6 +117,7 @@ export default function PwaInstallPrompt() {
 
     return () => {
       if (timer) clearTimeout(timer);
+      document.removeEventListener('visibilitychange', handleVisibilityCheck);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
       window.removeEventListener('vxp-install-app', handleManualTrigger);

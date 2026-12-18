@@ -1,8 +1,5 @@
-const CACHE_NAME = 'bussid-mods-app-v2';
+const CACHE_NAME = 'bussid-mods-app-v3';
 const PRECACHE_URLS = [
-  '/',
-  '/mods',
-  '/readme',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/images/channel-avatar.jpg',
@@ -32,9 +29,14 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
 
-  // Network-first strategy so new mods & YouTube stats always stay fresh
+  // Always fetch fresh HTML pages & assets from network first so app updates appear immediately
+  const fetchPromise =
+    request.mode === 'navigate'
+      ? fetch(request.url, { cache: 'no-store', credentials: 'same-origin' })
+      : fetch(request);
+
   event.respondWith(
-    fetch(request)
+    fetchPromise
       .then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const cloned = response.clone();
