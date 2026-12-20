@@ -15,19 +15,19 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ['games', 'entertainment'],
     icons: [
       {
-        src: '/icons/icon-192.png',
+        src: '/icons/icon-192.png?v=2',
         sizes: '192x192',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/icons/icon-512.png',
+        src: '/icons/icon-512.png?v=2',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/icons/icon-maskable-512.png',
+        src: '/icons/icon-maskable-512.png?v=2',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable',
@@ -39,24 +39,28 @@ export default function manifest(): MetadataRoute.Manifest {
         short_name: 'All Mods',
         description: 'Browse all verified BUSSID mods',
         url: '/mods',
+        icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192', type: 'image/png' }],
       },
       {
         name: 'BUSSID Buses',
         short_name: 'Buses',
         description: 'Browse Kerala & RTC BUSSID bus mods',
         url: '/mods?category=bussid-buses',
+        icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192', type: 'image/png' }],
       },
       {
         name: 'BUSSID Cars',
         short_name: 'Cars',
         description: 'Browse Mahindra Scorpio N & Innova car mods',
         url: '/mods?category=bussid-cars',
+        icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192', type: 'image/png' }],
       },
       {
         name: 'Install Guide',
         short_name: 'Guide',
         description: 'How to download & install BUSSID mods',
         url: '/readme',
+        icons: [{ src: '/icons/icon-192.png?v=2', sizes: '192x192', type: 'image/png' }],
       },
     ],
   };
