@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VayZenXPlays Subscribe Pop-Up Overlay</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage {
+      position: relative;
+      width: 740px;
+      padding: 16px;
+    }
+
+    .popup-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(10, 14, 24, 0.96), rgba(16, 22, 36, 0.96));
+      border: 2px solid rgba(0, 229, 255, 0.55);
+      border-radius: 26px;
+      padding: 16px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 229, 255, 0.25);
+      animation: cardSlideCycle 20s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      transform-origin: center bottom;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .avatar-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #00e5ff, #ff5e00, #ff2a51);
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+      background: #06080d;
+    }
+
+    .channel-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .channel-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .verified {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #00e5ff;
+      color: #06080d;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .channel-sub {
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sub-btn {
+      position: relative;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(90deg, #ef4444, #e11d48);
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: subBtnState 20s ease-in-out infinite;
+    }
+
+    .sub-label-before {
+      animation: hideAfterClick 20s steps(1, end) infinite;
+    }
+
+    .sub-label-after {
+      display: none;
+      animation: showAfterClick 20s steps(1, end) infinite;
+    }
+
+    .bell-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #facc15;
+      animation: bellPopRing 20s ease-in-out infinite;
+    }
+
+    .cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      z-index: 10;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+      animation: cursorMove 20s ease-in-out infinite;
+    }
+
+    .site-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .site-bar .url {
+      color: #00e5ff;
+      font-weight: 800;
+    }
+
+    /* 20-second loop: visible 0s -> 8.5s, hidden 8.5s -> 20s */
+    @keyframes cardSlideCycle {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.92);
+      }
+      4% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      40% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      44% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.94);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.92);
+      }
+    }
+
+    @keyframes cursorMove {
+      0%, 10% {
+        opacity: 0;
+        transform: translate(90px, 65px) scale(1);
+      }
+      13% {
+        opacity: 1;
+        transform: translate(72px, 24px) scale(1);
+      }
+      15% {
+        opacity: 1;
+        transform: translate(72px, 24px) scale(0.78);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(185px, 24px) scale(1);
+      }
+      21% {
+        opacity: 1;
+        transform: translate(185px, 24px) scale(0.78);
+      }
+      25%, 100% {
+        opacity: 0;
+        transform: translate(210px, 55px) scale(1);
+      }
+    }
+
+    @keyframes subBtnState {
+      0%, 14.9% {
+        background: linear-gradient(90deg, #ef4444, #e11d48);
+        box-shadow: 0 6px 20px rgba(225, 29, 72, 0.55);
+        transform: scale(1);
+      }
+      15.5% {
+        transform: scale(0.92);
+      }
+      16.5%, 45% {
+        background: #272e3f;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        transform: scale(1);
+      }
+      46%, 100% {
+        background: linear-gradient(90deg, #ef4444, #e11d48);
+      }
+    }
+
+    @keyframes hideAfterClick {
+      0%, 15.9% { display: inline; }
+      16%, 100% { display: none; }
+    }
+
+    @keyframes showAfterClick {
+      0%, 15.9% { display: none; }
+      16%, 45% { display: inline; }
+      46%, 100% { display: none; }
+    }
+
+    @keyframes bellPopRing {
+      0%, 20% {
+        transform: rotate(0deg) scale(1);
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      21% {
+        transform: scale(0.88);
+        background: rgba(250, 204, 21, 0.25);
+        border-color: #facc15;
+      }
+      22.5% { transform: rotate(-18deg) scale(1.12); }
+      24% { transform: rotate(18deg) scale(1.12); }
+      25.5% { transform: rotate(-12deg) scale(1.06); }
+      27% { transform: rotate(10deg) scale(1.02); }
+      28.5%, 45% {
+        transform: rotate(0deg) scale(1);
+        background: rgba(250, 204, 21, 0.2);
+        border-color: rgba(250, 204, 21, 0.7);
+      }
+      46%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="popup-card">
+      <div class="top-row">
+        <div class="brand">
+          <div class="avatar-ring">
+            <img src="/icons/icon-192.png?v=2" alt="VayZenXPlays Logo" />
+          </div>
+          <div class="channel-info">
+            <div class="channel-name">
+              <span>VayZenXPlays</span>
+              <span class="verified">✓</span>
+            </div>
+            <div class="channel-sub">BUSSID Mods, Live &amp; 4K Liveries</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="sub-btn">
+            <span class="sub-label-before">Subscribe</span>
+            <span class="sub-label-after">Subscribed ✓</span>
+          </div>
+          <div class="bell-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </div>
+
+          <!-- Animated Click Hand Cursor -->
+          <svg class="cursor" viewBox="0 0 24 24" fill="none">
+            <path d="M5 3l14 9-6.2 1.8L10 20 5 3z" fill="#ffffff" stroke="#06080d" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="site-bar">
+        <span>📥 Download All BUSSID Mods &amp; APK:</span>
+        <span class="url">vayzen-bussid-mods.vercel.app</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
