@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "app.vercel.vayzen_bussid_mods.twa",
-        "sha256_cert_fingerprints": ["ED:22:22:CB:0C:80:A8:06:C9:4D:9F:99:7E:EE:B7:6A:44:95:E7:62:1C:1A:68:4D:DE:9E:2F:7B:7E:AF:B6:A8"]
+        "sha256_cert_fingerprints": ["E8:EE:18:FA:B6:F2:C5:85:8E:88:8C:EB:DA:F4:07:33:9D:78:74:59:E7:95:1E:06:FC:7F:B5:CA:70:AA:9D:C3"]
       }
     }]
