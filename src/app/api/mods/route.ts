@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getAllMods, saveMod, deleteMod } from '@/lib/mods';
 import { isUserAdmin } from '@/lib/auth';
 import { ModItem } from '@/types';
@@ -121,7 +122,13 @@ export async function POST(req: NextRequest) {
     };
 
     const result = await saveMod(mod);
-    return NextResponse.json(result);
+    if (result.success) {
+      revalidatePath('/');
+      revalidatePath('/mods');
+      revalidatePath(`/mods/${mod.slug}`);
+      revalidatePath('/categories');
+    }
+    return NextResponse.json(result, { status: result.success ? 200 : 500 });
   } catch (err: any) {
     return NextResponse.json(
       { success: false, message: err?.message || 'Failed to save mod' },
@@ -148,7 +155,12 @@ export async function DELETE(req: NextRequest) {
     }
 
     const result = await deleteMod(id);
-    return NextResponse.json(result);
+    if (result.success) {
+      revalidatePath('/');
+      revalidatePath('/mods');
+      revalidatePath('/categories');
+    }
+    return NextResponse.json(result, { status: result.success ? 200 : 500 });
   } catch (err: any) {
     return NextResponse.json(
       { success: false, message: err?.message || 'Failed to delete mod' },

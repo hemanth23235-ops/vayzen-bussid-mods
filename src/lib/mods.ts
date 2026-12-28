@@ -1,5 +1,6 @@
 import { ModItem } from '@/types';
 import defaultMods from '@/data/mods.json';
+import { isGitHubConfigured, saveModsToGitHub } from '@/lib/github';
 import fs from 'fs';
 import path from 'path';
 
@@ -68,14 +69,46 @@ export async function saveMod(mod: ModItem): Promise<{ success: boolean; mod: Mo
 
     inMemoryMods = mods;
 
-    // Try to write to file system
+    // Try to write to local file system
+    let savedLocally = false;
     try {
-      fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(mods, null, 2), 'utf-8');
-    } catch (fsErr) {
-      console.warn('File write not supported on this runtime (e.g. read-only serverless), in-memory state updated.', fsErr);
+      fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(mods, null, 2) + '\n', 'utf-8');
+      savedLocally = true;
+    } catch {
+      // Expected on Vercel read-only serverless runtime
     }
 
-    return { success: true, mod, message: 'Mod saved successfully!' };
+    // Persist directly to GitHub so Vercel auto-deploys live
+    let githubCommitted = false;
+    if (isGitHubConfigured()) {
+      const ghRes = await saveModsToGitHub(
+        mods,
+        `feat(admin): ${existingIndex >= 0 ? 'update' : 'add'} ${mod.name}`
+      );
+      githubCommitted = ghRes.success;
+      if (!ghRes.success && !savedLocally) {
+        return {
+          success: false,
+          mod,
+          message: ghRes.error || 'Failed to sync mod to GitHub.',
+        };
+      }
+    } else if (!savedLocally) {
+      return {
+        success: false,
+        mod,
+        message:
+          'GITHUB_TOKEN is not configured in Vercel Environment Variables. Add GITHUB_TOKEN to publish mods permanently from your phone.',
+      };
+    }
+
+    return {
+      success: true,
+      mod,
+      message: githubCommitted
+        ? 'Mod published to GitHub! Live site updates automatically in ~25 seconds.'
+        : 'Mod saved successfully!',
+    };
   } catch (err: any) {
     console.error('Failed to save mod:', err);
     return { success: false, mod, message: err?.message || 'Failed to save mod' };
@@ -88,13 +121,38 @@ export async function deleteMod(id: string): Promise<{ success: boolean; message
     const updated = mods.filter((m) => m.id !== id && m.slug !== id);
     inMemoryMods = updated;
 
+    let savedLocally = false;
     try {
-      fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(updated, null, 2), 'utf-8');
-    } catch (fsErr) {
-      console.warn('File write error during delete:', fsErr);
+      fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(updated, null, 2) + '\n', 'utf-8');
+      savedLocally = true;
+    } catch {
+      // Expected on Vercel read-only serverless runtime
     }
 
-    return { success: true, message: 'Mod deleted successfully' };
+    let githubCommitted = false;
+    if (isGitHubConfigured()) {
+      const ghRes = await saveModsToGitHub(updated, `chore(admin): delete mod ${id}`);
+      githubCommitted = ghRes.success;
+      if (!ghRes.success && !savedLocally) {
+        return {
+          success: false,
+          message: ghRes.error || 'Failed to delete mod from GitHub.',
+        };
+      }
+    } else if (!savedLocally) {
+      return {
+        success: false,
+        message:
+          'GITHUB_TOKEN is not configured in Vercel. Add GITHUB_TOKEN to delete mods permanently from your phone.',
+      };
+    }
+
+    return {
+      success: true,
+      message: githubCommitted
+        ? 'Mod deleted & synced to GitHub! Live site updates in ~25 seconds.'
+        : 'Mod deleted successfully',
+    };
   } catch (err: any) {
     return { success: false, message: err?.message || 'Failed to delete mod' };
   }

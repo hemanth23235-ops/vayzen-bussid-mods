@@ -41,6 +41,8 @@ export default function AdminClient() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingMod, setEditingMod] = useState<ModItem | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
+  const [githubConfigured, setGithubConfigured] = useState<boolean | null>(null);
+  const [uploadingThumbnail, setUploadingThumbnail] = useState(false);
 
   // Mod Requests Tab State
   const [activeTab, setActiveTab] = useState<'mods' | 'requests'>('mods');
@@ -84,6 +86,9 @@ export default function AdminClient() {
       const res = await fetch('/api/admin/check');
       const data = await res.json();
       setIsAuthenticated(data.authenticated);
+      if (typeof data.githubConfigured === 'boolean') {
+        setGithubConfigured(data.githubConfigured);
+      }
     } catch {
       setIsAuthenticated(false);
     }
@@ -327,7 +332,7 @@ export default function AdminClient() {
       const data = await res.json();
 
       if (data.success) {
-        setStatusMessage({ text: 'BUSSID Mod saved successfully!', type: 'success' });
+        setStatusMessage({ text: data.message || 'BUSSID Mod saved successfully!', type: 'success' });
         setModalOpen(false);
         loadMods();
       } else {
@@ -353,7 +358,7 @@ export default function AdminClient() {
       const data = await res.json();
 
       if (data.success) {
-        setStatusMessage({ text: `Mod "${name}" deleted.`, type: 'success' });
+        setStatusMessage({ text: data.message || `Mod "${name}" deleted.`, type: 'success' });
         loadMods();
       } else {
         setStatusMessage({ text: data.message || 'Failed to delete mod', type: 'error' });
@@ -362,6 +367,50 @@ export default function AdminClient() {
       setStatusMessage({ text: 'Error connecting to server', type: 'error' });
     }
     setTimeout(() => setStatusMessage(null), 4000);
+  };
+
+  const handleThumbnailUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingThumbnail(true);
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const base64Data = reader.result as string;
+        const targetSlug =
+          formData.slug ||
+          slugify(formData.name) ||
+          `mod-${Date.now()}`;
+
+        const res = await fetch('/api/admin/upload-thumbnail', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            slug: targetSlug,
+            base64Data,
+            mimeType: file.type || 'image/jpeg',
+          }),
+        });
+        const data = await res.json();
+        if (data.success && data.thumbnailUrl) {
+          setFormData((prev) => ({
+            ...prev,
+            thumbnailUrl: data.thumbnailUrl,
+            screenshots: prev.screenshots || data.thumbnailUrl,
+          }));
+          setStatusMessage({ text: data.message || 'Thumbnail uploaded!', type: 'success' });
+        } else {
+          setStatusMessage({ text: data.message || 'Failed to upload thumbnail', type: 'error' });
+        }
+      } catch {
+        setStatusMessage({ text: 'Network error uploading thumbnail', type: 'error' });
+      } finally {
+        setUploadingThumbnail(false);
+        setTimeout(() => setStatusMessage(null), 4000);
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleExportJSON = () => {
@@ -508,11 +557,22 @@ export default function AdminClient() {
         {/* Dashboard Top Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-dark-800">
           <div>
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
               <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Session Authenticated
               </span>
+              {githubConfigured === true ? (
+                <span className="text-xs font-bold text-brand-cyan uppercase tracking-wider px-2 py-0.5 rounded bg-brand-cyan/15 border border-brand-cyan/35 flex items-center gap-1">
+                  <CheckCircle className="w-3.5 h-3.5" />
+                  Phone GitHub Auto-Publish Active
+                </span>
+              ) : githubConfigured === false ? (
+                <span className="text-xs font-bold text-amber-300 uppercase tracking-wider px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/40 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  Set GITHUB_TOKEN in Vercel for Live Phone Saves
+                </span>
+              ) : null}
             </div>
             <h1 className="text-3xl font-extrabold text-white tracking-tight">
               BUSSID Mod Manager
@@ -1047,17 +1107,39 @@ export default function AdminClient() {
               {/* Image & Screenshots */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-gray-300 font-semibold mb-1">
-                    Cover Thumbnail URL *
-                  </label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-gray-300 font-semibold">
+                      Cover Thumbnail * (Upload or Paste URL)
+                    </label>
+                    <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-cyan/15 hover:bg-brand-cyan/25 text-brand-cyan border border-brand-cyan/35 font-bold cursor-pointer transition text-[11px]">
+                      <Upload className="w-3 h-3" />
+                      <span>{uploadingThumbnail ? 'Uploading...' : 'Upload Image'}</span>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={handleThumbnailUpload}
+                        disabled={uploadingThumbnail}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
                   <input
-                    type="url"
+                    type="text"
                     required
                     value={formData.thumbnailUrl}
                     onChange={(e) => setFormData({ ...formData, thumbnailUrl: e.target.value })}
-                    placeholder="https://images.unsplash.com/... or direct image link"
+                    placeholder="/images/mods/my-mod.jpg or https://..."
                     className="w-full px-3 py-2.5 rounded-xl bg-dark-850 border border-dark-700 text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange"
                   />
+                  {formData.thumbnailUrl && (
+                    <div className="mt-2 relative w-32 h-18 aspect-video rounded-lg overflow-hidden border border-dark-700 bg-dark-950">
+                      <img
+                        src={formData.thumbnailUrl}
+                        alt="Thumbnail preview"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -1068,7 +1150,7 @@ export default function AdminClient() {
                     rows={2}
                     value={formData.screenshots}
                     onChange={(e) => setFormData({ ...formData, screenshots: e.target.value })}
-                    placeholder="https://image1.jpg&#10;https://image2.jpg"
+                    placeholder="/images/mods/my-mod.jpg"
                     className="w-full px-3 py-2 rounded-xl bg-dark-850 border border-dark-700 text-white placeholder-gray-500 focus:outline-none focus:border-brand-orange"
                   />
                 </div>
