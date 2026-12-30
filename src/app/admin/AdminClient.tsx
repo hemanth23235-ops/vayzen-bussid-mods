@@ -42,6 +42,7 @@ export default function AdminClient() {
   const [editingMod, setEditingMod] = useState<ModItem | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
   const [githubConfigured, setGithubConfigured] = useState<boolean | null>(null);
+  const [discordConfigured, setDiscordConfigured] = useState<boolean | null>(null);
   const [uploadingThumbnail, setUploadingThumbnail] = useState(false);
 
   // Mod Requests Tab State
@@ -88,6 +89,9 @@ export default function AdminClient() {
       setIsAuthenticated(data.authenticated);
       if (typeof data.githubConfigured === 'boolean') {
         setGithubConfigured(data.githubConfigured);
+      }
+      if (typeof data.discordConfigured === 'boolean') {
+        setDiscordConfigured(data.discordConfigured);
       }
     } catch {
       setIsAuthenticated(false);
@@ -571,6 +575,12 @@ export default function AdminClient() {
                 <span className="text-xs font-bold text-amber-300 uppercase tracking-wider px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/40 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5" />
                   Set GITHUB_TOKEN in Vercel for Live Phone Saves
+                </span>
+              ) : null}
+              {discordConfigured === true ? (
+                <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-950/60 border border-indigo-500/40 flex items-center gap-1">
+                  <CheckCircle className="w-3.5 h-3.5" />
+                  Discord Auto-Post Active
                 </span>
               ) : null}
             </div>

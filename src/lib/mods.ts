@@ -1,6 +1,7 @@
 import { ModItem } from '@/types';
 import defaultMods from '@/data/mods.json';
 import { isGitHubConfigured, saveModsToGitHub } from '@/lib/github';
+import { notifyDiscordNewMod } from '@/lib/discord';
 import fs from 'fs';
 import path from 'path';
 
@@ -60,6 +61,7 @@ export async function saveMod(mod: ModItem): Promise<{ success: boolean; mod: Mo
   try {
     const mods = await getAllMods();
     const existingIndex = mods.findIndex((m) => m.id === mod.id || m.slug === mod.slug);
+    const isNewMod = existingIndex < 0;
 
     if (existingIndex >= 0) {
       mods[existingIndex] = mod;
@@ -102,12 +104,23 @@ export async function saveMod(mod: ModItem): Promise<{ success: boolean; mod: Mo
       };
     }
 
+    let discordSent = false;
+    if (isNewMod) {
+      const discordRes = await notifyDiscordNewMod(mod);
+      discordSent = discordRes.sent;
+      if (!discordRes.sent && discordRes.error) {
+        console.warn('Discord notification failed:', discordRes.error);
+      }
+    }
+
+    const baseMessage = githubCommitted
+      ? 'Mod published to GitHub! Live site updates automatically in ~25 seconds.'
+      : 'Mod saved successfully!';
+
     return {
       success: true,
       mod,
-      message: githubCommitted
-        ? 'Mod published to GitHub! Live site updates automatically in ~25 seconds.'
-        : 'Mod saved successfully!',
+      message: discordSent ? `${baseMessage} Also announced on Discord!` : baseMessage,
     };
   } catch (err: any) {
     console.error('Failed to save mod:', err);
